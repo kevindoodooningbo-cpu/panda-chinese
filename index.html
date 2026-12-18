@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Panda Chinese · Learn Mandarin from Zero</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="app">
+  <header class="topbar">
+    <h1>🐼 Panda Chinese</h1>
+    <p class="subtitle">Learn Mandarin from Zero · Pinyin → Words → Reading → Stories</p>
+    <button type="button" class="sound-test-btn" id="sound-test">🔈 No sound on your phone? Tap to test</button>
+    <div id="sound-help" class="sound-help" hidden>
+      <button type="button" class="close-help" id="sound-help-close" aria-label="Close">✕</button>
+      <b>🔈 Sound helper</b>
+      <p class="sound-status" id="sound-status">Tap the button above — you should hear a Chinese sentence.</p>
+      <ul>
+        <li><b>iPhone</b>: check the <b>silent switch</b> on the side, and turn up the <b>media volume</b> (not the ringtone volume).</li>
+        <li>Open this page in <b>Safari / Chrome / Edge</b>. Built-in browsers inside <b>WeChat, QQ or DingTalk</b> often cannot read aloud — tap “…” and choose “Open in browser”.</li>
+        <li><b>Android</b>: install / enable <b>Google Text-to-Speech</b> (or “Speech Recognition &amp; Synthesis”) in Settings and download the <b>Chinese voice data</b>.</li>
+        <li>If Bluetooth earphones are connected, the sound may be going there — switch Bluetooth off and try again.</li>
+        <li>When the page first opens, tap anywhere once to wake up speech, then tap 🔊.</li>
+      </ul>
+    </div>
+    <nav class="nav">
+      <button class="nav-btn" data-view="home">🏠 Home</button>
+      <button class="nav-btn" data-view="pinyin">🔤 Pinyin</button>
+      <button class="nav-btn" data-view="vocab">📚 Words</button>
+      <button class="nav-btn" data-view="listening">🎧 Listening</button>
+      <button class="nav-btn" data-view="reading">📖 Reading</button>
+      <button class="nav-btn" data-view="stories">🏮 Stories</button>
+      <button class="nav-btn" data-view="test">🏆 Test</button>
+    </nav>
+  </header>
+
+  <main>
+    <!-- ============ Home ============ -->
+    <section id="home" class="view">
+      <h2>Welcome, new Chinese learner! 你好！</h2>
+      <p>Start from absolute zero. Meet pinyin and the four tones first, then build words, listening and reading — and finally enjoy classic Chinese stories.</p>
+      <button type="button" class="pinyin-cta" id="home-pinyin">🔤 New here? Start with Pinyin — the sounds of Chinese →</button>
+      <div class="level-select">
+        <div class="level-card" data-level="L1">
+          <h3>🌱 L1 · First Words</h3>
+          <p>Greetings, numbers, family, food, time</p>
+          <span class="count"></span>
+        </div>
+        <div class="level-card" data-level="L2">
+          <h3>🌿 L2 · Daily Life</h3>
+          <p>Colours, weather, school, shopping, travel</p>
+          <span class="count"></span>
+        </div>
+        <div class="level-card" data-level="L3">
+          <h3>🌳 L3 · Confident</h3>
+          <p>Feelings, nature, culture, longer sentences</p>
+          <span class="count"></span>
+        </div>
+      </div>
+      <div id="home-progress" class="progress-box">
+        <h3>📊 Your progress</h3>
+        <p id="home-stats">Loading…</p>
+      </div>
+    </section>
+
+    <!-- ============ Pinyin ============ -->
+    <section id="pinyin" class="view" hidden>
+      <h2>🔤 Pinyin: Start Here</h2>
+      <p class="py-intro">Pinyin spells Chinese sounds with Roman letters. An initial (声母) starts a syllable, a final (韵母) finishes it, and every syllable carries a tone (声调). Tap any card to hear it — listen and repeat aloud!</p>
+      <div class="py-tabs">
+        <button type="button" class="py-tab" data-mode="initials">🔤 Initials 声母</button>
+        <button type="button" class="py-tab" data-mode="finals">🎵 Finals 韵母</button>
+        <button type="button" class="py-tab" data-mode="tones">🎼 Four Tones 四声</button>
+        <button type="button" class="py-tab" data-mode="quiz">👂 Tone Quiz</button>
+      </div>
+      <div id="py-area"></div>
+    </section>
+
+    <!-- ============ Words ============ -->
+    <section id="vocab" class="view" hidden>
+      <h2>📚 Words</h2>
+      <div class="toolbar">
+        <label>Level: <select id="vocab-level"></select></label>
+        <label>Mode:
+          <select id="vocab-mode">
+            <option value="flash">🃏 Flashcards</option>
+            <option value="quiz">✏️ Choose the word</option>
+            <option value="spell">⌨️ Type the pinyin</option>
+          </select>
+        </label>
+        <button id="vocab-start">Start</button>
+      </div>
+      <div id="vocab-area"></div>
+    </section>
+
+    <!-- ============ Listening ============ -->
+    <section id="listening" class="view" hidden>
+      <h2>🎧 Listening</h2>
+      <div class="toolbar">
+        <label>Level: <select id="listen-level"></select></label>
+        <button id="listen-start">Start</button>
+      </div>
+      <div id="listen-area"></div>
+    </section>
+
+    <!-- ============ Reading & Grammar ============ -->
+    <section id="reading" class="view" hidden>
+      <h2>📖 Reading &amp; Grammar</h2>
+      <div class="toolbar">
+        <label>Level: <select id="read-level"></select></label>
+        <button id="read-start">Start</button>
+      </div>
+      <div id="read-area"></div>
+    </section>
+
+    <!-- ============ Stories ============ -->
+    <section id="stories" class="view" hidden>
+      <h2>🏮 Chinese Stories</h2>
+      <div id="stories-area"></div>
+    </section>
+
+    <!-- ============ Test ============ -->
+    <section id="test" class="view" hidden>
+      <h2>🏆 Level Test</h2>
+      <p>Check your words and grammar for the level you choose.</p>
+      <div class="toolbar">
+        <label>Level: <select id="test-level"></select></label>
+        <button id="test-start">Start test</button>
+      </div>
+      <div id="test-area"></div>
+    </section>
+  </main>
+</div>
+
+<script src="pinyin-data.js"></script>
+<script src="vocabulary.js"></script>
+<script src="reading-data.js"></script>
+<script src="stories.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
